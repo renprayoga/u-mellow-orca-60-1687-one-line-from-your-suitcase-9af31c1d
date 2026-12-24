@@ -6,6 +6,9 @@
 
 A small Python program that writes one line, spoken by a suitcase right
 after the trip, to `/output/entry.txt` (UTF-8, one line, 1-160 characters).
+The line is validated explicitly (length, no control characters or
+edge whitespace -- checks that also run under `python3 -O`), written
+atomically via a temp file in `/output`, and read back for verification.
 
 Run it with:
 
